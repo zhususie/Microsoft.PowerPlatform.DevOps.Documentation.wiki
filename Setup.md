@@ -1,24 +1,4 @@
-[toc]
-
-# Documentation and user guide
-
-[For a detailed instruction on the toolset, link via 365.training](https://365.training/Instructors/detail/EugenevanStaden)
-
-## Pre-requisites:
-
-- PowerShell minimum version [TBC]
-- Administrative access on your installation device
-- Azure DevOps
-    - Access to Azure DevOps Project with account [access level Basic or Visual Studio Subscription (not stakeholder)](https://docs.microsoft.com/en-us/azure/devops/organizations/security/access-levels?view=azure-devops#supported-access-levels)
-- CDS 
-
-## Terminology
-| Term | Description |
-|--|--|
-| ADO | Azure DevOps |
-| CDS | Common Data Service |
-
-## Setup
+# Setup the module
 
 | Action | PowerShell Cmdlet | Steps |
 |--|--|--|
@@ -28,7 +8,23 @@
 | **Find newer version** | `[U]` | 1. `Invoke-PowerPlatformDevOps` <br>2. Select `[U]` to check if there are newer versions available |  |
 | **Update your version** | `Update-Module Microsoft.PowerPlatform.DevOps -Force` | 1. Run the cmdlet |  |
 
-# Using the tool
+## Pre-requisites:
+
+- PowerShell minimum version [TBC]
+- Administrative access on your installation device
+- Azure DevOps
+    - Access to Azure DevOps Project with account [access level Basic or Visual Studio Subscription (not stakeholder)](https://docs.microsoft.com/en-us/azure/devops/organizations/security/access-levels?view=azure-devops#supported-access-levels)
+
+## Terminology
+| Term | Description |
+|--|--|
+| ADO | Azure DevOps |
+| CDS | Common Data Service |
+
+## Videos
+[For a detailed instruction on the toolset, link via 365.training](https://365.training/Instructors/detail/EugenevanStaden)
+
+# Quick guide to using the tool
 
 | # | Step | Description |
 |--|--|--|
@@ -47,7 +43,7 @@
 | U | Check for [U]pdates to Microsoft.PowerPlatform.DevOps |
 | Q | Press 'Q' to quit |
 
-## 2 - Create a New Project or Select Existing
+## Create a New Project or Select Existing
 
 | Option | Description |
 |--|--|
@@ -56,7 +52,7 @@
 | Create a new project | Create and connect a new local project repository |
 | Clone an existing repo | Clone an existing repository from ADO |
 
-## 3 - Configure Azure DevOps
+## Configure Azure DevOps
 
 - Connects to your ADO organisation and project
 - Connects your local repository to ADO
@@ -95,7 +91,37 @@
     }
     ```
 
-## 4 - Add New D365 / CDS Solution
+    ```
+    {
+        "ID":  "",
+        "Name":  "",
+        "ProjectLocation":  "",
+        "ADOProject":  "SampleADOProject",
+        "gitRepo":  "SampleRepo",
+        "ADOOrgName":  "SampleOrg",
+        "ADOConfigured":  "True",
+        "SolutionAdded":  "False",
+        "CICDEnvironmentName":  "False",
+        "CICDEnvironmentURL":  "",
+        "CICDVarGroupID":  "",
+        "CIPipeLineId":  "",
+        "ARMAdded":  "Optional",
+        "FunctionAppAdded":  "Optional",
+        "ServicePrincipal":  "Optional",
+        "CDSSolutions": [
+
+                        ],
+        "selectedSubscription":  "00000000-0000-0000-0000-000000000000",
+        "selectedSubscriptionName":  "Sample Subscription",
+        "AzureKeyVaultName":  "",
+        "ClientID":  "",
+        "ClientSecretAKVName":  "",
+        "TenantID":  "",
+        "EnvironmentSecurityID":  ""
+    }
+    ```
+
+## Add New D365 / CDS Solution
 
 - Add a solution from a CDS environment to your local repository
 
@@ -160,7 +186,7 @@
     }
     ```
 
-## 5 - Configure Continuous Deployment
+## Configure Continuous Deployment
 
 - Connects to your CDS staging environment
 - Adds pipeline [environment](https://docs.microsoft.com/en-us/azure/devops/pipelines/process/environments)
@@ -206,7 +232,7 @@
 - New 'Staging' environment in ADO
 - New variable group in ADO
 
-## T - Add Additional Deployment Environment [T]arget
+## Add Additional Deployment Environment [T]arget
 
 - Connects additional target environment
 - Adds pipeline [environment](https://docs.microsoft.com/en-us/azure/devops/pipelines/process/environments)
@@ -240,5 +266,6 @@
                 filePath: '$(Pipeline.Workspace)/drop/Solutions/Scripts/SolutionDeploy.ps1'
                 arguments: '-DeployServerUrl $(d365url) -UserName $(d365username) -Password $(d365password) -PipelinePath $(Pipeline.Workspace)'
     ```
+
 - New 'Test' environment in ADO
 - New variable group in ADO

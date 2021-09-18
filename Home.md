@@ -1,4 +1,4 @@
-What is Microsoft.PowerPlatform.DevOps?
+# What is Microsoft.PowerPlatform.DevOps?
 
 The Microsoft.PowerPlatform.DevOps toolset and framework is built around environment and solution management implementation strategies documented in the [ALM White Paper for Power Platform](https://www.microsoft.com/en-us/download/details.aspx?id=57777).
 
