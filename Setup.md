@@ -91,36 +91,6 @@
     }
     ```
 
-    ```
-    {
-        "ID":  "",
-        "Name":  "",
-        "ProjectLocation":  "",
-        "ADOProject":  "SampleADOProject",
-        "gitRepo":  "SampleRepo",
-        "ADOOrgName":  "SampleOrg",
-        "ADOConfigured":  "True",
-        "SolutionAdded":  "False",
-        "CICDEnvironmentName":  "False",
-        "CICDEnvironmentURL":  "",
-        "CICDVarGroupID":  "",
-        "CIPipeLineId":  "",
-        "ARMAdded":  "Optional",
-        "FunctionAppAdded":  "Optional",
-        "ServicePrincipal":  "Optional",
-        "CDSSolutions": [
-
-                        ],
-        "selectedSubscription":  "00000000-0000-0000-0000-000000000000",
-        "selectedSubscriptionName":  "Sample Subscription",
-        "AzureKeyVaultName":  "",
-        "ClientID":  "",
-        "ClientSecretAKVName":  "",
-        "TenantID":  "",
-        "EnvironmentSecurityID":  ""
-    }
-    ```
-
 ## Add New D365 / CDS Solution
 
 - Add a solution from a CDS environment to your local repository
